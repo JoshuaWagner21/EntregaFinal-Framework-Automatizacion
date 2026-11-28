@@ -1,0 +1,22 @@
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Cache de Python y Pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Archivos de configuración del editor
+.vscode/
+
+# Reportes generados
+reports/*.html
+
+# Logs generados
+logs/*.log
+
+# Capturas de pantalla
+# Se conservan las capturas como evidencia del proyecto.
+# screenshots/
