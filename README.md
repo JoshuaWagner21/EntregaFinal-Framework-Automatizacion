@@ -1,167 +1,280 @@
-# pytest cache directory #
+# Framework de Automatización de Pruebas - SauceDemo
 
-This directory contains data from the pytest's cache plugin,
-which provides the `--lf` and `--ff` options, as well as the `cache` fixture.
+## 1. Descripción del proyecto
 
-**Do not** commit this to version control.
+Este proyecto consiste en el desarrollo de un framework de automatización de pruebas funcionales para la aplicación web [SauceDemo](https://www.saucedemo.com/).
 
-See [the docs](https://docs.pytest.org/en/stable/how-to/cache.html) for more information.
+El framework está desarrollado en Python y utiliza Pytest, Selenium WebDriver y Requests para automatizar pruebas de interfaz de usuario (UI) y pruebas de API.
 
+Se aplica el patrón de diseño **Page Object Model (POM)** para separar las acciones de cada página de la lógica de los casos de prueba, facilitando el mantenimiento, la reutilización y la escalabilidad del código.
 
-# Automatización de Pruebas - SauceDemo
+## 2. Objetivos
 
-## Propósito del proyecto
+- Automatizar los principales flujos funcionales de SauceDemo.
+- Validar el inicio de sesión con credenciales válidas e inválidas.
+- Verificar la navegación del catálogo y la gestión del carrito.
+- Automatizar el proceso completo de compra (checkout).
+- Realizar pruebas de API mediante Requests.
+- Implementar pruebas parametrizadas utilizando datos externos en CSV.
+- Generar reportes HTML automáticamente.
+- Registrar eventos mediante logging.
+- Guardar capturas de pantalla automáticamente cuando una prueba de UI falla.
 
-Este proyecto tiene como objetivo automatizar pruebas funcionales sobre la aplicación web SauceDemo utilizando Python, Pytest y Selenium WebDriver.
+## 3. Tecnologías utilizadas
 
-Las pruebas automatizadas permiten verificar funcionalidades principales de la aplicación, como:
+- **Python 3.12:** lenguaje de programación.
+- **Pytest:** ejecución y organización de pruebas.
+- **Selenium WebDriver:** automatización de pruebas de interfaz.
+- **Requests:** ejecución de pruebas de API.
+- **pytest-html:** generación de reportes HTML.
+- **Google Chrome:** navegador utilizado para las pruebas.
+- **Page Object Model (POM):** patrón de diseño.
+- **CSV:** almacenamiento externo de datos de prueba.
+- **Logging:** registro de eventos.
+- **Git y GitHub:** control de versiones y alojamiento del proyecto.
+- **Visual Studio Code:** entorno de desarrollo.
 
-* Inicio de sesión.
-* Navegación y visualización del catálogo.
-* Agregado de productos al carrito.
-* Verificación del producto agregado al carrito.
-
-## Tecnologías utilizadas
-
-* Python 3.12
-* Pytest
-* Selenium WebDriver
-* Google Chrome
-* ChromeDriver
-* pytest-html
-* Visual Studio Code
-* Git
-* GitHub
-
-## Estructura del proyecto
+## 4. Estructura del proyecto
 
 ```text
-PreentregaAQ/
+EntregaFinal-Framework-Automatizacion/
 │
-├── test_login.py
-├── test_catalogo.py
-├── test_carrito.py
+├── data/
+│   └── credenciales.csv
+│
+├── logs/                  # Generado durante la ejecución
+│   └── pytest.log
+│
+├── pages/
+│   ├── __init__.py
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
+│
+├── reports/               # Generado durante la ejecución
+│   └── reporte.html
+│
+├── screenshots/
+│   └── capturas generadas automáticamente
+│
+├── tests/
+│   ├── __init__.py
+│   ├── api/
+│   │   ├── __init__.py
+│   │   └── test_api.py
+│   │
+│   ├── test_login.py
+│   ├── test_catalogo.py
+│   ├── test_carrito.py
+│   ├── test_checkout.py
+│   └── test_login_negativo.py
+│
+├── .gitignore
+├── conftest.py
 ├── pytest.ini
 ├── requirements.txt
-├── README.md
-│
-└── reports/
-    └── reporte.html
+└── README.md
 ```
 
-## Instalación
+**Nota:** las carpetas `logs/` y `reports/` contienen archivos generados durante la ejecución. Los reportes HTML y logs están excluidos del control de versiones mediante `.gitignore`.
 
-### 1. Clonar el repositorio
+## 5. Instalación y configuración
+
+### 5.1. Clonar el repositorio
 
 ```bash
-git clone URL_DE_TU_REPOSITORIO
+git clone https://github.com/JoshuaWagner21/EntregaFinal-Framework-Automatizacion.git
 ```
 
-### 2. Ingresar al proyecto
+### 5.2. Ingresar al proyecto
 
 ```bash
-cd PreentregaAQ
+cd EntregaFinal-Framework-Automatizacion
 ```
 
-### 3. Crear y activar un entorno virtual
-
-En Windows:
+### 5.3. Crear un entorno virtual
 
 ```powershell
 python -m venv .venv
 ```
 
-Activar el entorno virtual:
+### 5.4. Activar el entorno virtual
+
+En Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Instalar las dependencias
+### 5.5. Instalar las dependencias
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-## Ejecución de las pruebas
+Se necesita tener Google Chrome instalado para ejecutar las pruebas de interfaz de usuario.
 
-Para ejecutar todas las pruebas:
+## 6. Ejecución de las pruebas
+
+Para ejecutar todos los casos automatizados:
 
 ```powershell
 pytest
 ```
 
-También se pueden ejecutar las pruebas mostrando información detallada:
+Para obtener información detallada durante la ejecución:
 
 ```powershell
 pytest -v -s
 ```
 
-Las pruebas incluidas son:
+Para ejecutar únicamente las pruebas de interfaz de usuario:
 
-* `test_login.py`
-* `test_catalogo.py`
-* `test_carrito.py`
+```powershell
+pytest tests/test_login.py tests/test_catalogo.py tests/test_carrito.py tests/test_checkout.py tests/test_login_negativo.py -v
+```
 
-## Reporte HTML
+Para ejecutar únicamente las pruebas de API:
 
-El proyecto utiliza `pytest-html` para generar un reporte HTML con los resultados de las pruebas.
+```powershell
+pytest tests/api/ -v
+```
 
-El reporte se genera automáticamente en:
+## 7. Casos de prueba implementados
+
+### 7.1. Pruebas de interfaz de usuario (UI)
+
+| Módulo | Validación |
+|---|---|
+| Login | Inicio de sesión exitoso con credenciales válidas. |
+| Catálogo | Visualización de productos, nombres y precios. |
+| Carrito | Agregado de productos y actualización del contador. |
+| Checkout | Completar el proceso de compra y verificar la confirmación. |
+| Login parametrizado | Validación de credenciales válidas e inválidas mediante CSV. |
+
+### 7.2. Pruebas de API
+
+Se utiliza la API de prueba [JSONPlaceholder](https://jsonplaceholder.typicode.com/).
+
+Los casos implementados son:
+
+| Método HTTP | Validación |
+|---|---|
+| GET | Obtener un recurso existente y verificar su contenido. |
+| GET | Consultar un recurso inexistente y verificar el código 404. |
+| POST | Enviar información y verificar la respuesta de creación. |
+| DELETE | Enviar una solicitud de eliminación y verificar la respuesta. |
+
+**Nota:** JSONPlaceholder simula las operaciones de escritura. Las solicitudes POST y DELETE no modifican permanentemente los datos del servidor.
+
+## 8. Patrón Page Object Model (POM)
+
+El proyecto implementa Page Object Model para organizar las interacciones con la aplicación.
+
+Cada clase representa una página o sección funcional:
+
+- `login_page.py`: acciones relacionadas con el inicio de sesión.
+- `inventory_page.py`: navegación y selección de productos.
+- `cart_page.py`: gestión y verificación del carrito.
+- `checkout_page.py`: carga de datos y finalización de la compra.
+
+Los casos de prueba utilizan estos objetos para ejecutar acciones y verificar los resultados esperados.
+
+## 9. Pruebas parametrizadas y datos externos
+
+Se utiliza el archivo:
+
+```text
+data/credenciales.csv
+```
+
+Este archivo contiene diferentes combinaciones de usuario y contraseña para validar escenarios positivos y negativos.
+
+Pytest utiliza parametrización para ejecutar el mismo caso de prueba con distintos datos de entrada.
+
+## 10. Reportes HTML
+
+El framework utiliza `pytest-html` para generar automáticamente un reporte de ejecución.
+
+Ubicación:
 
 ```text
 reports/reporte.html
 ```
 
-También puede generarse manualmente mediante:
+El reporte contiene:
+
+- Casos de prueba ejecutados.
+- Resultados aprobados y fallidos.
+- Duración de ejecución.
+- Información del entorno.
+- Detalles de errores.
+- Capturas de pantalla asociadas a pruebas fallidas.
+
+Para abrir el reporte desde PowerShell:
 
 ```powershell
-pytest -v --html=reports/reporte.html --self-contained-html
+start reports/reporte.html
 ```
 
-El reporte permite consultar:
+## 11. Capturas automáticas de pantalla
 
-* Pruebas ejecutadas.
-* Pruebas aprobadas.
-* Pruebas fallidas.
-* Duración de las pruebas.
-* Información del entorno de ejecución.
+El archivo `conftest.py` implementa un hook de Pytest que detecta los fallos durante la ejecución de las pruebas de UI.
 
-## Credenciales utilizadas
+Cuando ocurre un fallo:
 
-Para las pruebas de SauceDemo se utiliza el usuario de prueba proporcionado por la aplicación:
+1. Se captura automáticamente la pantalla del navegador.
+2. Se guarda la imagen en la carpeta `screenshots/`.
+3. El nombre del archivo incluye el nombre del test y la fecha y hora.
+4. La imagen se incorpora al reporte HTML para facilitar el análisis del error.
+
+## 12. Sistema de logging
+
+El framework utiliza el módulo `logging` de Python para registrar información sobre la ejecución.
+
+Los registros se almacenan en:
 
 ```text
-Usuario: standard_user
-Contraseña: secret_sauce
+logs/pytest.log
 ```
 
-## Casos automatizados
+Se registran eventos como:
 
-### Login
+- Inicio y cierre del navegador.
+- Pruebas aprobadas.
+- Pruebas fallidas.
+- Generación de capturas de pantalla.
+- Información relevante durante la ejecución.
 
-Verifica que un usuario válido pueda iniciar sesión correctamente y acceder al catálogo.
+## 13. Configuración de Pytest
 
-### Catálogo
+La configuración general se encuentra en `pytest.ini`.
 
-Verifica que el catálogo de productos se cargue correctamente y que los productos y sus precios sean visibles.
+Se establece:
 
-### Carrito
+- Directorio de descubrimiento de pruebas: `tests/`.
+- Convención de nombres: `test_*.py`.
+- Generación automática del reporte HTML.
+- Registro de eventos en consola y archivo de log.
 
-Verifica que un producto pueda agregarse al carrito, que el contador se actualice correctamente y que el producto agregado sea el mismo que aparece en el carrito.
+## 14. Resultado de ejecución
 
-## Generación del reporte
+En la última ejecución completa del framework se obtuvieron los siguientes resultados:
 
-Después de ejecutar:
-
-```powershell
-pytest
-```
-
-el reporte estará disponible en:
+- **Total de pruebas:** 11.
+- **Pruebas aprobadas:** 11.
+- **Pruebas fallidas:** 0.
+- **Tiempo de ejecución:** 59.14 segundos.
 
 ```text
-reports/reporte.html
+======================= 11 passed in 59.14s =======================
 ```
 
-Este archivo puede abrirse con cualquier navegador web.
+## 15. Autor y repositorio
+
+Proyecto desarrollado como Trabajo Final Integrador del curso de Framework de Automatización de Pruebas.
+
+**Repositorio GitHub:**
+
+https://github.com/JoshuaWagner21/EntregaFinal-Framework-Automatizacion
