@@ -109,24 +109,6 @@ def pytest_runtest_makereport(item, call):
 
                     logger.info("Captura incorporada al reporte HTML.")
 
-                    # Leer y codificar la imagen para incrustarla en el HTML
-                    with open(ruta_captura, "rb") as imagen:
-                        imagen_codificada = base64.b64encode(
-                           imagen.read()
-                        ).decode("ascii")
-
-                    reporte.extras.append(
-                        pytest_html.extras.image(
-                            imagen_codificada,
-                            mime_type="image/png",
-                            name="Captura del error"
-                        )
-                    )
-
-
-                    logger.info(
-                        "Captura incorporada al reporte HTML."
-                    )
 
                 except (WebDriverException, OSError) as error:
                     logger.warning(
